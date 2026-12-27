@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="description" content="Build a 36-ball cricket drill and replay similar IPL chases using real match data from Cricsheet.">
+ <title>Last Six · Cricket practice</title>
+ <link rel="stylesheet" href="pitch.css">
+ <script type="module" src="planner.mjs"></script>
+</head>
+<body>
+<header><div>
+ <a href="./" class="word">
+ <svg viewBox="0 0 84 50" width="72" height="46" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M6 14H29M0 23H24M11 32H26M18 41H31"/></g><circle cx="56" cy="25" r="23" fill="currentColor"/><path d="M67 4Q67 20 56 25T45 46" stroke="#062f1d" stroke-width="2" fill="none"/><path d="M63 4Q65 17 54 22T41 43M71 7Q69 22 58 28T49 47" stroke="#062f1d" stroke-width="1.7" stroke-dasharray="2 2" fill="none"/></svg>
+ <strong>Last Six</strong></a><span class="tag">Cricket practice</span>
+ <div class="tools"><button id="print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 13h12v8H6zM18 10.5h1"/></svg>Print drill</button>
+ <button id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 15l5-6m-5-1 4-4a4.7 4.7 0 0 1 7 7l-4 4M7 9l-4 4a4.7 4.7 0 0 0 7 7l4-4"/></svg>Copy link</button></div>
+</div></header>
+<main>
+ <div id="notice" role="status"></div>
+ <div class="top">
+ <h1>Chase planner</h1>
+ <select id="year" aria-label="IPL seasons"><option value="2008">IPL　2008 – 2026</option><option value="2016">IPL　2016 – 2026</option><option value="2022">IPL　2022 – 2026</option></select>
+ </div>
+ <section class="board" aria-label="Chase scenario">
+  <div class="settings">
+   <h2>36 balls left</h2>
+   <div class="slots">
+    <div><label for="need">Runs needed</label><input id="need" inputmode="numeric" maxlength="3" value="60" aria-describedby="bounds"><div><button aria-label="One less run" data-edit="need:-1">−</button><button aria-label="One more run" data-edit="need:1">+</button></div></div>
+    <div><label for="left">Wickets in hand</label><input id="left" inputmode="numeric" maxlength="2" value="6" aria-describedby="bounds"><div><button aria-label="One less wicket" data-edit="left:-1">−</button><button aria-label="One more wicket" data-edit="left:1">+</button></div></div>
+   </div>
+   <span id="bounds" class="sr">Enter 1 to 150 runs or 1 to 10 wickets. Press Enter to apply.</span>
+   <button id="practice">Start drill <span aria-hidden="true">↗</span></button>
+  </div>
+  <div class="compare">
+   <div id="stats" role="status"><h2>Reading match records…</h2></div>
+   <div class="quick">
+    <button data-edit="need:-6"><span class="icon" aria-hidden="true">↘</span> −6 runs</button>
+    <button id="two" data-edit="left:-2"><span class="stumps" aria-hidden="true"></span> −2 wickets</button>
+    <button id="reset"><span class="icon" aria-hidden="true">↺</span> Reset</button>
+   </div>
+  </div>
+ </section>
+ <section id="replay">
+  <div class="top"><h2>Match replay</h2><p id="data-note">Chases after 14 overs</p></div>
+  <p id="none" hidden></p>
+  <table id="matches">
+   <caption class="sr">Comparable finishes with the chasing side first. Select a match to view runs by over.</caption>
+   <thead><tr><th>Date</th><th>Match</th><th>Runs<span class="wide"> needed</span></th><th><span class="wide">Wickets</span><span class="thin" aria-label="Wickets">Wkts</span></th><th>Result</th><th aria-label="Replay"></th></tr></thead>
+   <tbody></tbody>
+  </table>
+  <nav aria-label="Match pages"><button id="prev">← Newer</button><span id="page"></span><button id="next">Older →</button></nav>
+ </section>
+ <details id="method"><summary>How matches are selected</summary>
+ <p>At the end of the 14th over, each batting side needed between five runs below and five above your target, with at most one wicket more or less. The selector limits the earliest season. Every eligible match counts once. We show counts alone when fewer than 20 matches qualify. This display threshold is a coaching aid.</p>
+ <p>Of 1,243 IPL matches in the Cricsheet archive, 1,128 qualify. The filter excludes 25 ties or matches without a result, 23 adjusted results, 10 nonstandard targets, 54 chases ending before over 15 and three games with unusual legal ball counts. Retiring hurt does not use a wicket. Wides and no-balls count toward runs and do not consume a legal ball.</p>
+ <p>Historical outcomes depend on the players, ground, scoring era and other factors. The groups can overlap. Use them to select a practice scenario. These counts cannot estimate betting odds or establish a causal effect. The drill sets an even pace and rounds cumulative runs up to whole numbers. Match replays show actual runs and wickets, including partial overs.</p></details>
+ <footer>Contains information from <a href="https://cricsheet.org/downloads/">Cricsheet</a>, available under the <a href="https://opendatacommons.org/licenses/by/1-0/">ODC Attribution License</a>. Last Six filters the matches and totals the last six overs. <a href="data/finishes.json" download>Download data</a> · <a href="watch.html">Watch demo</a></footer>
+</main>
+<dialog id="drill" aria-labelledby="dt">
+ <div class="top"><h2 id="dt">Practice log</h2><button id="close">Close ×</button></div>
+ <p id="drill-origin"></p>
+ <div class="current" aria-live="polite"></div>
+ <table id="log"><thead><tr><th>Over</th><th>Runs</th><th>Wickets</th><th>Still need</th></tr></thead><tbody></tbody></table>
+ <form id="record"><label>Runs<input type="number" id="runs" min="0" max="99" required></label><label>Wickets<input type="number" id="wickets" min="0" max="10" required></label><button id="add">Log over</button></form>
+ <p class="err" role="alert"></p>
+ <div class="bottom"><button id="undo">Undo over</button><button id="clear">New attempt</button></div>
+</dialog>
+<div id="paper"></div>
+</body></html>
