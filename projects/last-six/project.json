@@ -1,0 +1,8 @@
+{
+  "name": "Last Six",
+  "pitch": "A cricket practice planner built from IPL chases. Set the equation with 36 balls left, replay comparable finishes, and print a drill.",
+  "event": "AQX Sports Analytics Data Bowl 5.0",
+  "eventUrl": "https://aqxanalyticsfive.devpost.com/",
+  "film": true,
+  "captions": true
+}

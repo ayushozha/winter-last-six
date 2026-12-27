@@ -1,0 +1,17 @@
+{
+  "name": "winter-last-six",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A cricket practice planner built from IPL chases. Set the equation with 36 balls left, replay comparable finishes, and print a drill.",
+  "homepage": "https://winterlabs.srv1165436.hstgr.cloud/last-six/",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test projects/last-six/games.test.mjs",
+    "start": "python -m http.server 8090 --bind 127.0.0.1 --directory dist",
+    "e2e": "python test/flows.py last-six"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
